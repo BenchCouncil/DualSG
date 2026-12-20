@@ -147,6 +147,8 @@ if __name__ == '__main__':
     parser.add_argument('--pool_type', type=str, default='avg', help='pooling type') #avg min max attention
     parser.add_argument('--patch_len', type=int, default=16, help='patch length')
     parser.add_argument('--max_length', type=int, default=15, help='max caption length')
+    parser.add_argument('--caption_llm', type=str, default='Qwen/Qwen2.5-7B-Instruct',
+                        help='LLM that writes the time series captions, via any OpenAI-compatible API (set OPENAI_BASE_URL / OPENAI_API_KEY)')
     parser.add_argument('--llm_model', type=str, default='GPT2', help='LLM model') # LLAMA2, LLAMA3, GPT2, BERT, GPT2M, GPT2L, GPT2XL, Doc2Vec, ClosedLLM
     parser.add_argument('--use_fullmodel', type=int, default=0, help='use full model or just encoder')
     parser.add_argument('--text_cd', type=int, default=0, help='use text channel dependent')

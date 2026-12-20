@@ -3,7 +3,7 @@ from torch import nn
 from layers.Transformer_EncDec import Encoder, EncoderLayer
 from layers.SelfAttention_Family import FullAttention, AttentionLayer
 from layers.Embed import PatchEmbedding
-from exp.exp_caption import TSCaption
+from exp.llm_caption import TSCaption
 import torch.nn.functional as F
 from transformers import LlamaConfig, LlamaModel, LlamaTokenizer, GPT2Config, GPT2Model, GPT2Tokenizer, BertConfig, \
     BertModel, BertTokenizer, AutoTokenizer, AutoConfig, AutoModel
@@ -147,7 +147,8 @@ class Model(nn.Module):
             norm_layer=nn.Sequential(Transpose(1,2), nn.BatchNorm1d(configs.d_model), Transpose(1,2))
         )
 
-        self.caption = TSCaption(max_length=configs.max_length, data=configs.data_path[:-4], seq_len=configs.seq_len)
+        self.caption = TSCaption(max_length=configs.max_length, data=configs.data_path[:-4], seq_len=configs.seq_len,
+                                 llm=configs.caption_llm)
         self.pool_type = configs.pool_type
 
         self.aim = AdaptiveImportanceMask(d_model=configs.d_model, num_heads=configs.n_heads)
