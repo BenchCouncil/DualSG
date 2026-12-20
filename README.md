@@ -9,6 +9,9 @@
 
 This is the official implementation of our paper:  **DualSG: A Dual-Stream Explicit Semantic-Guided Multivariate Time Series Forecasting Framework**
 
+## Updates
+- **2026-12**: Many users told us that training the Time Series Caption model is cumbersome and that the trained model is slow at inference. DualSG now writes captions by prompting an LLM directly, so no caption model has to be trained. Any OpenAI-compatible API or locally served LLM works; see [Time Series Caption with an LLM](#time-series-caption-with-an-llm).
+
 
 <div align="center">
   <img src="./framework.png" alt="DualSG framework" width="850">
@@ -48,7 +51,17 @@ pip install -r requirements.txt
 ```
 Place your datasets under ./dataset/. See data_provider/ for supported formats.
 
-process data can be download in : https://drive.google.com/file/d/15hsRcUyx79uJ5aiXFK1LA-zxbMY3aw8W/view?usp=sharing
+### Time Series Caption with an LLM
+Captions are now written by an LLM from a prompt, so the caption model in `TS_Caption_GPT/` no longer has to be trained. Any OpenAI-compatible API works (OpenAI, DeepSeek, Qwen, or a local vLLM / Ollama server):
+
+```bash
+# serve an open LLM locally (in another terminal), or skip this and use a hosted API
+vllm serve Qwen/Qwen2.5-7B-Instruct --port 8000
+
+export OPENAI_BASE_URL=http://localhost:8000/v1   # base URL of the API
+export OPENAI_API_KEY=EMPTY                        # your API key ("EMPTY" for a local server)
+```
+Choose the model with `--caption_llm` (default `Qwen/Qwen2.5-7B-Instruct`). Captions are cached in `<data><seq_len>_<llm>_caption_cache.json`, so each window is sent to the LLM only once.
 
 # Usage
 Long-term Forecasting
